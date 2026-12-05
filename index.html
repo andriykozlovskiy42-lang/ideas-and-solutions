@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ideas and Solutions</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #151719;
+  color: white;
+}
+header {
+  padding: 20px;
+  background: #202326;
+  border-bottom: 2px solid #ff7900;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+.logo span {
+  color: #ff7900;
+}
+button {
+  background: #ff7900;
+  color: white;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover {
+  background: #e56b00;
+}
+.hero {
+  text-align: center;
+  padding: 70px 20px;
+  background: linear-gradient(135deg, #292d31, #151719);
+}
+h1 {
+  font-size: clamp(32px, 6vw, 48px);
+  margin-bottom: 20px;
+}
+h1 span {
+  color: #ff7900;
+}
+p {
+  color: #bfc3c7;
+  line-height: 1.6;
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 25px;
+}
+.secondary {
+  background: transparent;
+  border: 2px solid #ff7900;
+}
+section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 35px 20px;
+}
+h2 {
+  text-align: center;
+}
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 15px;
+  margin-top: 30px;
+}
+.card {
+  background: #24272b;
+  padding: 25px 12px;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid #393d42;
+}
+.card:hover {
+  border-color: #ff7900;
+}
+.emoji {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+.search {
+  width: 100%;
+  max-width: 600px;
+  padding: 17px;
+  border-radius: 8px;
+  border: 1px solid #555;
+  background: #202326;
+  color: white;
+  font-size: 16px;
+  margin-top: 20px;
+}
+.info {
+  background: #24272b;
+  padding: 25px;
+  border-radius: 12px;
+  margin-top: 20px;
+  text-align: center;
+}
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  background: #202326;
+  color: #999;
+  border-top: 1px solid #393d42;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Ideas <span>&</span> Solutions</div>
+  <button onclick="soon()">Увійти</button>
+</header>
+
+<div class="hero">
+  <h1>Твої ідеї.<br><span>Наші рішення.</span></h1>
+
+  <p>Всеукраїнська платформа послуг, роботи та можливостей. Знаходь виконавців або заробляй на власних навичках.</p>
+
+  <input class="search" id="search" type="search"
+  placeholder="Яка послуга вам потрібна?"
+  oninput="filterCategories()">
+
+  <div class="actions">
+    <button onclick="soon()">Створити замовлення</button>
+    <button class="secondary" onclick="soon()">Запропонувати послугу</button>
+  </div>
+</div>
+
+<section>
+  <h2>Категорії послуг</h2>
+
+  <div class="categories">
+
+    <div class="card">
+      <div class="emoji">🔨</div>
+      Будівництво та ремонт
+    </div>
+
+    <div class="card">
+      <div class="emoji">💻</div>
+      IT та програмування
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎨</div>
+      Дизайн та творчість
+    </div>
+
+    <div class="card">
+      <div class="emoji">🚗</div>
+      Автопослуги
+    </div>
+
+    <div class="card">
+      <div class="emoji">🚚</div>
+      Доставка та перевезення
+    </div>
+
+    <div class="card">
+      <div class="emoji">🏠</div>
+      Побутові послуги
+    </div>
+
+    <div class="card">
+      <div class="emoji">📚</div>
+      Освіта та навчання
+    </div>
+
+    <div class="card">
+      <div class="emoji">📸</div>
+      Фото та відео
+    </div>
+
+    <div class="card">
+      <div class="emoji">📱</div>
+      Реклама та маркетинг
+    </div>
+
+    <div class="card">
+      <div class="emoji">🛠️</div>
+      Інші послуги
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2>Як це працює?</h2>
+
+  <div class="info">
+    <h3>01. Зареєструйся</h3>
+    <p>Створи власний профіль на платформі.</p>
+  </div>
+
+  <div class="info">
+    <h3>02. Опублікуй оголошення</h3>
+    <p>Запропонуй свої послуги або створи замовлення безкоштовно.</p>
+  </div>
+
+  <div class="info">
+    <h3>03. Знайди партнера</h3>
+    <p>Домовляйся про умови та співпрацюй.</p>
+  </div>
+</section>
+
+<section>
+  <div class="info">
+    <h2>🇺🇦 Працюємо по всій Україні</h2>
+    <p>Онлайн та офлайн послуги.</p>
+    <p>Безкоштовна публікація оголошень.</p>
+    <button onclick="soon()">Приєднатися</button>
+  </div>
+</section>
+
+<footer>
+  <h3>Ideas & Solutions</h3>
+  <p>Платформа нових можливостей</p>
+  © 2026 Ideas and Solutions
+</footer>
+
+<script>
+function soon() {
+  alert("Ця функція буде доступна після підключення реєстрації та бази даних.");
+}
+
+function filterCategories() {
+  const query = document.getElementById("search").value.toLowerCase();
+  document.querySelectorAll(".card").forEach(card => {
+    card.style.display = card.textContent.toLowerCase().includes(query)
+      ? "" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
